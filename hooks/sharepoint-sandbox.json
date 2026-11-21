@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "allowedSites": [
+    "https://{{tenant:tenant-name-1}}.sharepoint.com/sites/{{tenant:site-1}}"
+  ],
+  "allowedSiteIds": [
+    "{{tenant:site-id-101}}"
+  ],
+  "protectedPaths": [
+    "Modelo 145"
+  ],
+  "mcpExemptServers": [
+    "claude-in-chrome",
+    "vault-search"
+  ]
+}

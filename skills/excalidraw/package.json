@@ -1,0 +1,8 @@
+{
+  "name": "excalidraw-skill",
+  "private": true,
+  "description": "Pinned Excalidraw CLI for the excalidraw skill",
+  "dependencies": {
+    "@excalidraw/cli": "1.1.2"
+  }
+}

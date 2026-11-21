@@ -1,0 +1,29 @@
+# Claude Code configuration of the macOS machine, pushed to the private repo jamesyul/claude-harness-mac.
+# Same whitelist as the Windows harness (jamesyul/claude-harness), plus vault-search and the macOS status line.
+# Company values are {{tenant:...}} placeholders here (no tenant map on this machine).
+# Whitelist: ignore everything, then re-include the files written by hand.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/settings.json
+!/settings.local.json
+!/custom_bar.sh
+!/agents/
+!/skills/
+!/hooks/
+!/chatmem/
+!/vault-search/
+
+# never: runtime state, logs, caches, backups, synced skills, virtual environments, secrets
+/hooks/state/
+/hooks/node_modules/
+/hooks/ntfy.json
+/chatmem/__pycache__/
+/skills/synced/
+/vault-search/.venv/
+*.log
+*.bak*
+__pycache__/
+node_modules/
+.DS_Store

@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "allowedEnvironmentUrls": [
+    "https://{{tenant:dv-org-101}}.crm4.dynamics.com",
+    "https://{{tenant:dv-org-1}}.crm4.dynamics.com"
+  ],
+  "allowedEnvironmentIds": [
+    "{{tenant:env-id-101}}",
+    "{{tenant:env-id-1}}"
+  ],
+  "allowedOrgIds": [
+    "{{tenant:org-id-101}}",
+    "{{tenant:org-id-102}}"
+  ],
+  "allowedNames": [
+    "{{tenant:pac-profile-101}}",
+    "{{tenant:dv-name-101}}",
+    "{{tenant:dv-org-101}}",
+    "Test",
+    "{{tenant:dv-org-1}}",
+    "{{tenant:dv-uname-101}}"
+  ],
+  "allowedPacProfile": {
+    "index": 3,
+    "name": "{{tenant:pac-profile-101}}"
+  },
+  "pacPath": "/Users/yulcardaso/.dotnet/tools/pac.exe",
+  "mcpExemptServers": [
+    "claude-in-chrome"
+  ]
+}
