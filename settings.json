@@ -76,7 +76,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "/Users/yulcardaso/.claude/custom_bar.sh"
+    "command": "/usr/local/bin/bash /Users/yulcardaso/.claude/custom_bar.sh"
   },
   "enabledPlugins": {
     "caveman@caveman": true
