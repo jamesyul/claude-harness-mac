@@ -1,9 +1,9 @@
 {
   "permissions": {
-    "default": "ask",
     "ask": [
       "mcp__sdp-edit"
-    ]
+    ],
+    "default": "ask"
   },
   "model": "fable",
   "hooks": {
@@ -89,9 +89,6 @@
       }
     }
   },
-  "tui": "fullscreen",
-  "theme": "dark-ansi",
-  "agentPushNotifEnabled": true,
   "modelSettings": {
     "claude-fable-5-1": {
       "effortLevel": "xhigh"
@@ -100,5 +97,9 @@
       "effortLevel": "high"
     }
   },
-  "autoUpdatesChannel": "latest"
+  "autoUpdatesChannel": "latest",
+  "tui": "fullscreen",
+  "theme": "dark-ansi",
+  "agentPushNotifEnabled": true,
+  "cleanupPeriodDays": 36500
 }

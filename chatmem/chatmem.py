@@ -57,6 +57,8 @@ WIKI = _path('wiki', 'CHATMEM_WIKI', os.path.join(HOME, 'SecondBrain', 'wiki'))
 MODEL = _path('model', 'CHATMEM_MODEL', 'sonnet')
 RG = _path('rg', 'CHATMEM_RG', shutil.which('rg') or '')
 IDX = _path('index', 'CHATMEM_INDEX', os.path.join(SESSIONS, '.index'))   # chat text, model JSON, DB: keep it out of the vault
+PRIVATE_SESSIONS = _path('private_sessions', 'CHATMEM_PRIVATE_SESSIONS',   # notes with personal points (keep_personal): local only
+                         os.path.join(os.path.dirname(SESSIONS), 'private', 'sessions'))
 TEXT = os.path.join(IDX, 'text')
 JSONDIR = os.path.join(IDX, 'json')
 LOCKS = os.path.join(IDX, 'locks')
@@ -88,6 +90,15 @@ def config():
             return json.load(f)
     except (OSError, ValueError):
         return {}
+
+
+def keep_personal():
+    """config.json "keep_personal": true (personal machine) keeps personal chats, with their notes in PRIVATE_SESSIONS."""
+    return bool(config().get('keep_personal'))
+
+
+PERSONAL_DROP = 'Never write a personal point anywhere in the note.'
+PERSONAL_KEEP = 'Keep personal points in the note like any other point (the note stays local).'
 
 
 def excluded(project_dir):
@@ -387,12 +398,13 @@ def run_model(prompt):
 def summarize(rows, titles, lock_path=None):
     chunks = summary_chunks(rows)
     names = '\n'.join(sorted(titles.values()))
+    prompt = PROMPT.replace(PERSONAL_DROP, PERSONAL_KEEP) if keep_personal() else PROMPT
     parts, cost = [], 0
     for n, chunk in enumerate(chunks):
         if lock_path:
             os.utime(lock_path, None)   # keep the session lock fresh during long runs
         part = '' if len(chunks) == 1 else '\nThis is part %d of %d of a long chat.\n' % (n + 1, len(chunks))
-        data, c = run_model(PROMPT.replace('{part}', part).replace('{titles}', names).replace('{chat}', chunk))
+        data, c = run_model(prompt.replace('{part}', part).replace('{titles}', names).replace('{chat}', chunk))
         parts.append(data)
         cost += c
     if len(parts) == 1:
@@ -518,7 +530,8 @@ def _process(path, summary, force, lock_path=None):
             db.execute('update sessions set fails=? where sid=?', (fails + 1, meta['sid']))
             db.commit()
             raise
-        if data.get('personal') == 'all':   # personal chat: nothing of it stays in the vault
+        keep = keep_personal()
+        if data.get('personal') == 'all' and not keep:   # personal chat: nothing of it stays in the vault
             forget(db, meta['sid'], note)
             db.execute('update sessions set note=null, summarized_mtime=? where sid=?', (mtime, meta['sid']))
             db.commit()
@@ -526,10 +539,13 @@ def _process(path, summary, force, lock_path=None):
             return 'personal: no note'
         name = (meta.get('first_ts', '')[:10] + ' - ' + safe_name(data.get('title') or meta['title'] or 'chat')
                 + ' (' + meta['sid'][:8] + ')')
+        folder = PRIVATE_SESSIONS if keep and data.get('personal') != 'none' else SESSIONS   # personal points stay local
+        os.makedirs(folder, exist_ok=True)
+        new_note = os.path.join(folder, name + '.md')
         old = ingest_status(note)
-        if note and os.path.basename(note)[:-3] != name and os.path.exists(note):
-            os.remove(note)   # title changed on re-summary
-        note = os.path.join(SESSIONS, name + '.md')
+        if note and note != new_note and os.path.exists(note):
+            os.remove(note)   # title or folder changed on re-summary
+        note = new_note
         md = keep_ingest(render_note(meta, data, titles, name), old, False)   # new content: ingest again
         with io.open(note, 'w', encoding='utf-8', newline='\n') as f:
             f.write(md)
@@ -673,7 +689,8 @@ def rg_exact(literal):
     files = []
     if RG:
         try:
-            p = subprocess.run([RG, '-l', '-i', '-F', '-e', literal, '--', TEXT, SESSIONS], capture_output=True,
+            dirs = [TEXT, SESSIONS] + ([PRIVATE_SESSIONS] if os.path.isdir(PRIVATE_SESSIONS) else [])
+            p = subprocess.run([RG, '-l', '-i', '-F', '-e', literal, '--'] + dirs, capture_output=True,
                                text=True, encoding='utf-8', timeout=30, creationflags=NO_WINDOW)
             files = p.stdout.splitlines() if p.returncode in (0, 1) else None   # 2 = rg error
         except OSError:

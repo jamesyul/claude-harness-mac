@@ -192,3 +192,7 @@ Added by `install-harness.js`; the rules above were written on Windows.
 - Company values are `{{tenant:<kind>-<n>}}` placeholders on this machine (no tenant map). Never guess or restore them.
 - This harness: `~/.claude` is a git working copy of `git@github.com:jamesyul/claude-harness-mac.git` (whitelist in `~/.claude/.gitignore`). After each deliberate harness change: log it in `wiki/_harness-log.md`, then commit and push `~/.claude`.
 - The vault's remote is `git@github.com:jamesyul/SecBrain-Mac.git`: this vault is separate from the Windows one; push its changes only there.
+- This Mac is the user's personal machine: chatmem keeps **everything**, personal chats included (user decision
+  2026-11-28; `config.json` in the chatmem index: `"keep_personal": true`, `"cutoff": "2000-01-01"`). Notes with any
+  personal point go to `SecondBrain/private/sessions/` (gitignored, never pushed); the rest stay in `sessions/`.
+  `cleanupPeriodDays: 36500` in `settings.json` keeps the original transcripts.
