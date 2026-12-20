@@ -102,5 +102,6 @@
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "theme": "dark-ansi",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "remoteControlAtStartup": true
 }
