@@ -1,11 +1,12 @@
 {
+  "cleanupPeriodDays": 36500,
   "permissions": {
     "ask": [
       "mcp__sdp-edit"
     ],
     "default": "ask"
   },
-  "model": "fable",
+  "model": "claude-opus-5-5",
   "hooks": {
     "PreToolUse": [
       {
@@ -79,7 +80,8 @@
     "command": "/usr/local/bin/bash /Users/yulcardaso/.claude/custom_bar.sh"
   },
   "enabledPlugins": {
-    "caveman@caveman": true
+    "caveman@caveman": true,
+    "imessage@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -100,6 +102,5 @@
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "theme": "dark-ansi",
-  "agentPushNotifEnabled": true,
-  "cleanupPeriodDays": 36500
+  "agentPushNotifEnabled": true
 }
